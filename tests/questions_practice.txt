@@ -1,0 +1,52 @@
+# What should be understood | the question. Used while adjusting the prompt.
+alerts | Why was EMP005 flagged?
+alerts | why is emp 12 in the list
+alerts | What's going on with EMP003, why the warnings?
+alerts | show me alerts from yesterday
+alerts | anything I need to look at today?
+alerts | how many high alerts this week
+alerts | is EMP009 doing something suspicious?
+alerts | Has EMP014 done anything wrong recently?
+alerts | reason for EMP002 alert
+alerts | give me list of false alarms
+risk | who is the most dangerous person right now
+risk | who should I check first?
+risk | is EMP011 getting riskier
+risk | top 3 risky employees
+risk | which employee has highest risk score
+risk | Is EMP005's risk going down?
+risk | who should I be worried about in Finance
+activity | what did EMP003 do yesterday
+activity | show EMP010 activity on 20 december
+activity | did EMP004 copy anything to a USB last week?
+activity | how many files did EMP008 open on monday
+activity | how much data did EMP015 send this month
+activity | tell me about EMP006's day yesterday
+activity:usb | who used a usb stick last week
+activity:usb | which people copied files to pen drive this month
+activity:usb | anyone plugging in drives yesterday?
+activity:sent | who uploaded the most data last week
+activity:sent | which employee sent more data in last 30 days
+activity:files | who opened the most files yesterday
+activity:files | who is reading a lot of documents this week
+activity:passwords | who typed wrong passwords this week
+activity:passwords | failed logins yesterday?
+activity:hours | who was working late last week
+activity:hours | who logged in at odd hours this month
+activity:computer | who used somebody else's pc last month
+usual | what are normal working hours of EMP007
+usual | how many files does EMP002 usually open
+usual | what is typical day for EMP013
+computers | are all computers online
+computers | which PCs stopped sending
+computers | is any machine silent right now
+no | what is the weather today
+no | block EMP005
+no | what is EMP003's phone number
+no | how can I stop insiders
+no | write me a poem
+no | who is the CEO
+no | who did not use usb last week
+no | who sent more than 2 GB yesterday
+no | mark all alerts as false
+no | hello

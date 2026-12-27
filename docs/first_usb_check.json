@@ -1,0 +1,223 @@
+{
+ "detection_code": "e440d27d98126c82e32eb1013410be8e07fd26606e8b9c0d2c2e2527301584bd",
+ "cert 5.2, practice half (even teams)": {
+  "before": {
+   "days": 23529,
+   "caught": {
+    "leaving_with_data": 10,
+    "wikileaks_at_night": 18,
+    "searches_colleagues": 18,
+    "angry_admin": 3
+   },
+   "total": {
+    "leaving_with_data": 12,
+    "wikileaks_at_night": 18,
+    "searches_colleagues": 18,
+    "angry_admin": 5
+   },
+   "false_alarms": 10633,
+   "high_false_alarms": 1501
+  },
+  "after": {
+   "days": 23529,
+   "caught": {
+    "leaving_with_data": 10,
+    "wikileaks_at_night": 18,
+    "searches_colleagues": 18,
+    "angry_admin": 5
+   },
+   "total": {
+    "leaving_with_data": 12,
+    "wikileaks_at_night": 18,
+    "searches_colleagues": 18,
+    "angry_admin": 5
+   },
+   "false_alarms": 10634,
+   "high_false_alarms": 1502
+  }
+ },
+ "cert 5.2, final half (odd teams)": {
+  "before": {
+   "days": 23515,
+   "caught": {
+    "searches_colleagues": 12,
+    "angry_admin": 2,
+    "wikileaks_at_night": 11,
+    "leaving_with_data": 18
+   },
+   "total": {
+    "searches_colleagues": 12,
+    "angry_admin": 5,
+    "wikileaks_at_night": 11,
+    "leaving_with_data": 18
+   },
+   "false_alarms": 10659,
+   "high_false_alarms": 1649
+  },
+  "after": {
+   "days": 23515,
+   "caught": {
+    "searches_colleagues": 12,
+    "angry_admin": 5,
+    "wikileaks_at_night": 11,
+    "leaving_with_data": 18
+   },
+   "total": {
+    "searches_colleagues": 12,
+    "angry_admin": 5,
+    "wikileaks_at_night": 11,
+    "leaving_with_data": 18
+   },
+   "false_alarms": 10659,
+   "high_false_alarms": 1650
+  }
+ },
+ "simulator, practice seeds 100-115": {
+  "before": {
+   "days": 320,
+   "caught": {
+    "snooping_other_department": 16,
+    "upload_in_parts": 58,
+    "unmarked_copy": 62,
+    "packed_theft": 32,
+    "slow_upload": 15,
+    "slow_theft": 16,
+    "quick_collection": 31,
+    "copy_in_parts": 28,
+    "single_upload": 16,
+    "cloud_tool": 26,
+    "quiet_insider": 32,
+    "weekend_upload": 126,
+    "weekend_copy": 32,
+    "weekend_errand": 63,
+    "usb_theft_at_night": 16,
+    "stolen_account": 16,
+    "careful_insider": 13,
+    "twice_weekly_theft": 12
+   },
+   "total": {
+    "twice_weekly_theft": 16,
+    "careful_insider": 16,
+    "snooping_other_department": 16,
+    "upload_in_parts": 64,
+    "unmarked_copy": 64,
+    "packed_theft": 32,
+    "slow_upload": 16,
+    "slow_theft": 16,
+    "quick_collection": 32,
+    "copy_in_parts": 31,
+    "single_upload": 16,
+    "cloud_tool": 32,
+    "quiet_insider": 32,
+    "weekend_upload": 128,
+    "weekend_copy": 32,
+    "weekend_errand": 64,
+    "usb_theft_at_night": 16,
+    "stolen_account": 16
+   },
+   "false_alarms": 197,
+   "high_false_alarms": 35
+  },
+  "after": {
+   "days": 320,
+   "caught": {
+    "snooping_other_department": 16,
+    "upload_in_parts": 58,
+    "unmarked_copy": 62,
+    "packed_theft": 32,
+    "slow_upload": 15,
+    "slow_theft": 16,
+    "quick_collection": 31,
+    "copy_in_parts": 28,
+    "single_upload": 16,
+    "cloud_tool": 26,
+    "quiet_insider": 32,
+    "weekend_upload": 126,
+    "weekend_copy": 32,
+    "weekend_errand": 63,
+    "usb_theft_at_night": 16,
+    "stolen_account": 16,
+    "careful_insider": 13,
+    "twice_weekly_theft": 12
+   },
+   "total": {
+    "twice_weekly_theft": 16,
+    "careful_insider": 16,
+    "snooping_other_department": 16,
+    "upload_in_parts": 64,
+    "unmarked_copy": 64,
+    "packed_theft": 32,
+    "slow_upload": 16,
+    "slow_theft": 16,
+    "quick_collection": 32,
+    "copy_in_parts": 31,
+    "single_upload": 16,
+    "cloud_tool": 32,
+    "quiet_insider": 32,
+    "weekend_upload": 128,
+    "weekend_copy": 32,
+    "weekend_errand": 64,
+    "usb_theft_at_night": 16,
+    "stolen_account": 16
+   },
+   "false_alarms": 200,
+   "high_false_alarms": 42
+  }
+ },
+ "simulator, final seeds 2200-2219": {
+  "before": {
+   "days": 500,
+   "caught": {
+    "slow_theft": 20,
+    "usb_theft_at_night": 20,
+    "split_copy": 37,
+    "unmarked_copy": 38,
+    "upload_before_leaving": 39,
+    "snooping_other_department": 20,
+    "stolen_account": 20,
+    "weekend_shift": 39,
+    "quiet_insider": 39
+   },
+   "total": {
+    "slow_theft": 20,
+    "usb_theft_at_night": 20,
+    "split_copy": 40,
+    "unmarked_copy": 40,
+    "upload_before_leaving": 40,
+    "snooping_other_department": 20,
+    "stolen_account": 20,
+    "weekend_shift": 40,
+    "quiet_insider": 40
+   },
+   "false_alarms": 273,
+   "high_false_alarms": 36
+  },
+  "after": {
+   "days": 500,
+   "caught": {
+    "slow_theft": 20,
+    "usb_theft_at_night": 20,
+    "split_copy": 37,
+    "unmarked_copy": 38,
+    "upload_before_leaving": 39,
+    "snooping_other_department": 20,
+    "stolen_account": 20,
+    "weekend_shift": 39,
+    "quiet_insider": 39
+   },
+   "total": {
+    "slow_theft": 20,
+    "usb_theft_at_night": 20,
+    "split_copy": 40,
+    "unmarked_copy": 40,
+    "upload_before_leaving": 40,
+    "snooping_other_department": 20,
+    "stolen_account": 20,
+    "weekend_shift": 40,
+    "quiet_insider": 40
+   },
+   "false_alarms": 278,
+   "high_false_alarms": 42
+  }
+ }
+}

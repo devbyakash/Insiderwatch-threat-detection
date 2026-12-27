@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsiderWatch simulator</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<script>try { if (localStorage.getItem("console-theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
+<style>
+  /* The same look as the dashboard */
+  @font-face { font-family:"Geist"; src:url("/Geist.ttf") format("truetype"); font-weight:100 900; font-display:swap; }
+  :root { color-scheme:dark; --mono:ui-monospace,"Cascadia Mono",Consolas,monospace; --page:#090e13; --side:#0c1319; --card:#0f171e; --raised:#16212a; --line:#1e2b36; --edge:#2c3d4b; --ink:#cfdae3; --strong:#f2f7fa; --soft:#8fa1b0; --accent:#2bd4b9; --on-accent:#04211c; --high:#f0485a; --bad-bg:#3a1a22; --bad-text:#ff8f9a; }
+  :root[data-theme=light] { color-scheme:light; --page:#e9eef2; --side:#f7f9fb; --card:#fff; --raised:#eef3f6; --line:#dde5ec; --edge:#c3cfd9; --ink:#33434f; --strong:#101c25; --soft:#586a78; --accent:#006c5d; --on-accent:#fff; --high:#d0243a; --bad-bg:#fde3e6; --bad-text:#a8142a; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; background:var(--page); color:var(--ink); font:13px/1.5 "Geist",system-ui,sans-serif; }
+  header { flex:none; height:52px; display:flex; align-items:center; gap:10px; padding:0 20px; background:var(--side); border-bottom:1px solid var(--line); }
+  header b { font-size:16px; font-weight:700; letter-spacing:-.01em; color:var(--strong); } header span { flex:1; padding-left:10px; border-left:1px solid var(--edge); color:var(--soft); }
+  #theme { position:relative; display:flex; width:68px; height:32px; padding:0; border:1px solid var(--edge); border-radius:4px; background:var(--raised); color:var(--ink); cursor:pointer; }
+  #theme::before { content:""; position:absolute; top:2px; bottom:2px; left:2px; width:30px; border-radius:2px; background:var(--edge); transition:transform .15s; } #theme[aria-checked=true]::before { transform:translateX(32px); }
+  #theme svg { position:relative; flex:1; height:14px; margin:auto; fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+  .panel { flex:1; min-height:0; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--edge) transparent; }
+  main { max-width:1280px; margin:0 auto; padding:20px 20px 48px; }
+  h1 { font-size:22px; line-height:1.25; font-weight:600; letter-spacing:-.015em; margin:0; color:var(--strong); } h2 { font-size:14px; font-weight:600; margin:28px 0 10px; color:var(--strong); }
+  p { margin:4px 0; } .soft { color:var(--soft); } code { font-family:var(--mono); }
+  #problem { background:var(--bad-bg); color:var(--bad-text); border:1px solid var(--high); padding:10px 14px; border-radius:4px; margin-top:16px; font-weight:500; }
+  #facts { display:flex; flex-wrap:wrap; overflow:hidden; margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:6px; }
+  #facts span { flex:1 1 130px; padding:14px 18px; font-size:12px; color:var(--soft); box-shadow:-1px 0 var(--line); }
+  #facts b { display:block; margin-top:2px; font:600 28px/36px var(--mono); letter-spacing:-.04em; color:var(--strong); } #facts span:first-child { flex-grow:1.7; flex-basis:250px; } #facts #clock { font-size:17px; letter-spacing:-.02em; white-space:nowrap; } #facts #silent { font-size:15px; color:var(--bad-text); }
+  select { cursor:pointer; } #person { font:inherit; color:var(--ink); height:36px; padding:0 10px; border:1px solid var(--edge); border-radius:4px; background:var(--card); min-width:300px; max-width:100%; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
+  .grid button { display:flex; flex-direction:column; justify-content:start; text-align:left; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:14px 16px; cursor:pointer; }
+  .grid button strong { display:flex; align-items:baseline; gap:9px; margin-bottom:4px; font-size:13px; font-weight:600; color:var(--strong); } .grid strong::before { content:""; flex:none; width:8px; height:8px; border-radius:2px; background:var(--accent); } .attack strong::before { background:var(--high); }
+  .grid button span { padding-left:17px; font-size:12px; color:var(--soft); }
+  .attack button:hover:enabled { border-color:var(--high); background:var(--bad-bg); } .harmless button:hover:enabled { border-color:var(--accent); background:var(--raised); } button:disabled { opacity:.45; cursor:not-allowed; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  #said { min-height:1.5em; margin-top:12px; font-weight:600; color:var(--strong); }
+  form { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:2px 16px 16px; }
+  fieldset { border:0; border-top:1px solid var(--line); margin:0; padding:14px 0 16px; min-width:0; }
+  fieldset:first-of-type { border-top:0; }
+  legend { float:left; width:100%; padding:0; font-weight:600; color:var(--strong); margin-bottom:10px; }
+  .fields { clear:both; display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px 14px; align-items:end; }
+  .fields label { font-size:12px; color:var(--soft); min-width:0; }
+  .fields input:not([type=checkbox]), .fields select { display:block; width:100%; min-width:0; height:34px; margin-top:4px; font:inherit; font-size:13px; color:var(--ink); padding:0 10px; border:1px solid var(--edge); border-radius:4px; background:var(--page); }
+  .fields .tick { display:flex; gap:8px; align-items:center; color:var(--ink); font-size:13px; padding:8px 0; } input[type=checkbox] { accent-color:var(--accent); }
+  .fields input:disabled, .fields select:disabled { opacity:.45; }
+  #run { font:inherit; font-weight:600; color:var(--on-accent); background:var(--accent); border:0; border-radius:4px; padding:8px 24px; margin-top:8px; cursor:pointer; } #run:hover:enabled { filter:brightness(1.1); }
+  .table { background:var(--card); border:1px solid var(--line); border-radius:6px; overflow:hidden; } .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th,td { text-align:left; padding:8px 16px; border-top:1px solid var(--line); white-space:nowrap; }
+  th { border-top:0; font-size:12px; font-weight:500; color:var(--soft); background:var(--raised); } td:nth-child(-n+3) { font:12px var(--mono); }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  @media (max-width:640px) { header { padding:0 12px; } main { padding:14px 12px 40px; } #facts span { flex-basis:45%; padding:10px 14px; box-shadow:-1px -1px var(--line); } #person { min-width:100%; } }
+</style>
+</head>
+<body>
+<header><img src="/logo.svg" width="24" height="24" alt=""><b>InsiderWatch</b><span>Simulator</span>
+  <button id="theme" type="button" role="switch" aria-label="Dark mode"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9.91667 7C9.91667 8.61082 8.61082 9.91667 7 9.91667C5.38917 9.91667 4.08333 8.61082 4.08333 7C4.08333 5.38917 5.38917 4.08333 7 4.08333C8.61082 4.08333 9.91667 5.38917 9.91667 7Z M7 1.16667V2.04167M7 11.9583V12.8333M11.1246 11.1249L10.5059 10.5062M3.49374 3.49374L2.87502 2.87502M12.8333 7H11.9583M2.04167 7H1.16667M11.1249 2.87508L10.5062 3.4938M3.49402 10.5062L2.8753 11.125"/></svg><svg viewBox="0 0 12.2 12.2" aria-hidden="true"><path d="M11.5938 7.29706C10.8992 7.66787 10.1059 7.87815 9.26354 7.87815C6.52744 7.87815 4.30939 5.66008 4.30939 2.92395C4.30939 2.08159 4.51962 1.28833 4.89048 0.593774C2.42765 1.17097 0.59375 3.38148 0.59375 6.02031C0.59375 9.09845 3.08907 11.5938 6.16722 11.5938C8.80606 11.5938 11.0165 9.7599 11.5938 7.29706Z"/></svg></button></header>
+<div class="panel"><main>
+  <h1>Simulator control</h1>
+  <p class="soft">20 pretend employees are working. Choose someone, then press a button or build your own.</p>
+  <div id="problem" role="alert" hidden></div>
+  <div id="facts">
+    <span>Office time <b id="clock">…</b></span><span>Computers in use <b id="in_use">…</b></span>
+    <span>Sent <b id="sent">…</b></span><span>Waiting <b id="waiting">…</b></span><span>Refused <b id="rejected">…</b></span>
+    <span id="cut" hidden>Cut off <b id="silent"></b></span>
+  </div>
+  <p id="empty" class="soft" hidden>Nobody is at work right now. For a busy office, restart live mode with <code>--start-at 15:00</code>. The buttons still work.</p>
+  <h2><label for="person">Employee</label></h2>
+  <select id="person"></select>
+  <h2>Attacks</h2>
+  <div class="grid attack" id="attacks"></div>
+  <h2>Harmless, but may look suspicious</h2>
+  <div class="grid harmless" id="harmless"></div>
+  <p id="said" role="status"></p>
+  <h2>Build your own</h2>
+  <form id="custom">
+    <fieldset><legend>Who and where</legend><div class="fields">
+      <label>Start from an example<select id="example"></select></label>
+      <label>Name<input name="title" maxlength="60" required value="My simulation"></label>
+      <label>Computer<select name="computer"></select></label>
+      <label>Really is<select name="attack"><option value="yes">An attack</option><option value="no">Harmless</option></select></label>
+    </div></fieldset>
+    <fieldset><legend>When</legend><div class="fields">
+      <label>Time<select name="when"><option value="now">Now, in real time</option><option value="past">In the past</option></select></label>
+      <label>Lasts (minutes)<input name="minutes" type="number" min="0.5" max="480" step="0.5" value="1" required></label>
+      <label data-past>Day<input name="day" type="date" required></label>
+      <label data-past>Starts at<input name="at" type="time" value="14:00" required></label>
+      <label data-past>On how many days<input name="times" type="number" min="1" max="60" value="1" required></label>
+      <label data-past>Days a week<input name="per_week" type="number" min="1" max="5" value="5" required></label>
+    </div></fieldset>
+    <fieldset><legend>What they do</legend><div class="fields">
+      <label>Wrong passwords<input name="wrong_passwords" type="number" min="0" max="100" value="0" required></label>
+      <label>Files opened<input name="files" type="number" min="0" max="1000" value="0" required></label>
+      <label>Whose files<select name="department"></select></label>
+      <label>Sensitive files (%)<input name="sensitive" type="number" min="0" max="100" value="30" required></label>
+      <label>USB drive<select name="usb"><option value="none">None</option><option value="own">Their usual one</option><option value="new">A new one</option></select></label>
+      <label>Files copied to USB<input name="copies" type="number" min="0" max="500" value="0" required></label>
+      <label>Data sent (MB)<input name="upload_mb" type="number" min="0" max="20000" value="0" required></label>
+      <label>Of that, outside the company (%)<input name="outside" type="number" min="0" max="100" value="90" required></label>
+      <label class="tick"><input name="login" type="checkbox">Log in and out</label>
+      <label class="tick"><input name="silent" type="checkbox">Then cut the connection</label>
+    </div></fieldset>
+    <p class="soft" id="usual"></p>
+    <p class="soft" id="note"></p>
+    <p><button id="run">Start</button></p>
+    <p id="custom-said" role="status"></p>
+  </form>
+  <h2>Latest activity</h2>
+  <div class="table"><div class="scroll"><table><thead><tr><th>Time</th><th>Employee</th><th>Computer</th><th>Activity</th><th>Details</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+</main></div>
+<script>
+{
+  const page = document.documentElement, button = document.getElementById("theme");
+  const show = () => button.setAttribute("aria-checked", page.dataset.theme !== "light");
+  button.onclick = () => {
+    page.dataset.theme = page.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("console-theme", page.dataset.theme); } catch { /* Then it's only for now */ }
+    show();
+  };
+  show();
+}
+const $ = id => document.getElementById(id);
+let people = [];
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+
+function allow() {
+  const person = people.find(p => p.name === $("person").value);
+  document.querySelectorAll("button[data-story]").forEach(b => {
+    b.disabled = !person.stories.includes(b.dataset.story);
+    b.title = b.disabled ? "This doesn't fit the chosen employee" : "";
+  });
+}
+const form = $("custom");
+const EXAMPLES = {
+  "Empty": {},
+  "One big upload": { upload_mb: 900 },
+  "Mass file opening": { files: 250, sensitive: 50 },
+  "Password guessing": { wrong_passwords: 15 },
+  "Secret visit at 2 AM": { when: "past", at: "02:00", minutes: 30, login: true, files: 25, sensitive: 80, usb: "new", copies: 15 },
+  "Slow theft, every day for 3 weeks": { when: "past", minutes: 15, times: 15, usb: "own", copies: 4, sensitive: 70 },
+  "Slow theft, twice a week": { when: "past", minutes: 15, times: 8, per_week: 2, usb: "own", copies: 4, sensitive: 70 },
+  "Small uploads for 3 weeks": { when: "past", minutes: 60, times: 15, upload_mb: 120 },
+  "Copy files, then cut the connection": { login: true, usb: "new", copies: 20, sensitive: 80, silent: true },
+};
+const BLANK = { when: "now", minutes: 1, at: "14:00", times: 1, per_week: 5, wrong_passwords: 0, files: 0, department: "", sensitive: 30,
+  usb: "none", copies: 0, upload_mb: 0, outside: 90, login: false, silent: false, computer: "", attack: "yes" };
+const field = name => form.elements[name];
+
+function fill(name) {
+  const person = people.find(p => p.name === $("person").value);
+  const values = { ...BLANK, ...EXAMPLES[name], title: name === "Empty" ? "My simulation" : name };
+  if (values.usb === "own" && !person.own_usb) values.usb = "new";
+  for (const [key, value] of Object.entries(values))
+    if (typeof value === "boolean") field(key).checked = value; else field(key).value = value;
+  adjust();
+}
+function adjust() {
+  const person = people.find(p => p.name === $("person").value);
+  const past = field("when").value === "past";
+  form.querySelectorAll("[data-past]").forEach(l => { l.hidden = !past; l.querySelector("input").disabled = !past; });
+  field("per_week").disabled = !past || field("times").value < 2;
+  field("copies").disabled = field("usb").value === "none";
+  field("outside").disabled = !(field("upload_mb").value > 0);
+  field("silent").disabled = past;
+  const own = field("usb").querySelector("[value=own]");
+  own.disabled = !person.own_usb;
+  if (own.disabled && field("usb").value === "own") field("usb").value = "new";
+  $("usual").textContent = `On a usual day, ${person.name} opens about ${person.files} files and sends about ${person.upload_mb} MB.`
+    + (person.own_usb ? "" : " They have no USB drive of their own.");
+  $("note").textContent = past
+    ? "Past events are sent at once. With more than one day, it repeats on working days up to the chosen day. It can't be undone."
+    : field("silent").checked ? "The computer stops reporting for 10 minutes. The server notices after about 5." : "";
+}
+form.oninput = event => { if (event.target.id === "example") fill(event.target.value); else adjust(); };
+form.onsubmit = async event => {
+  event.preventDefault();
+  const text = name => field(name).value, number = name => Number(field(name).value);
+  const past = text("when") === "past", usb = text("usb");
+  const spec = { user: $("person").value, title: text("title"), attack: text("attack") === "yes", computer: text("computer") || null,
+    minutes: number("minutes"), wrong_passwords: number("wrong_passwords"), login: field("login").checked, files: number("files"),
+    department: text("department") || null, sensitive: number("sensitive"), usb, copies: usb === "none" ? 0 : number("copies"),
+    upload_mb: number("upload_mb"), outside: number("outside"), silent: !past && field("silent").checked,
+    ...(past ? { day: text("day"), at: text("at"), times: number("times"), per_week: number("per_week") } : {}) };
+  $("run").disabled = true;
+  try {
+    const reply = await fetch("/api/custom", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(spec) });
+    const data = await reply.json();
+    $("custom-said").textContent = !reply.ok
+      ? `Not started: ${Array.isArray(data.detail) ? data.detail.map(d => `${d.loc.at(-1)}: ${d.msg}`).join(", ") : data.detail}.`
+      : data.live ? `Started "${data.title}" for ${data.user}: ${data.events} events over ${data.seconds} seconds.`
+      : `Sent "${data.title}" for ${data.user}: ${data.events} events on ` + (data.days.length > 1
+        ? `${data.days.length} days, ${data.days[0]} to ${data.days.at(-1)}.` : `${data.days[0]}.`);
+  } catch { $("custom-said").textContent = "Not started: the simulator isn't running."; }
+  $("run").disabled = false;
+};
+async function start(story) {
+  try {
+    const reply = await fetch("/api/stories", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ story, user: $("person").value }) });
+    const data = await reply.json();
+    $("said").textContent = reply.ok
+      ? `Started "${data.title}" for ${data.user}: ${data.events} events over ${data.seconds} seconds.`
+      : `Not started: ${data.detail}`;
+  } catch { $("said").textContent = "Not started: the simulator isn't running."; }
+}
+async function refresh() {
+  try {
+    const s = await (await fetch("/api/status")).json();
+    for (const id of ["clock", "in_use", "sent", "waiting", "rejected"]) $(id).textContent = s[id].toLocaleString();
+    $("cut").hidden = !s.silent.length; $("silent").textContent = s.silent.join(", ");
+    $("empty").hidden = s.in_use > 0;
+    $("problem").hidden = !s.problem; $("problem").textContent = s.problem || "";
+    $("recent").replaceChildren(...s.recent.map(e => {
+      const row = document.createElement("tr");
+      const details = Object.entries(e.details).map(([k, v]) => `${k.replaceAll("_", " ")}: ${v}`).join(", ");
+      row.append(...[e.time.slice(11, 19), e.user, e.computer, e.type.replaceAll("_", " "), details].map(t => el("td", t)));
+      return row;
+    }));
+  } catch { $("problem").hidden = false; $("problem").textContent = "The simulator isn't running."; }
+}
+(async () => {
+  const o = await (await fetch("/api/options")).json();
+  people = o.people;
+  $("person").append(...people.map(p => { const x = el("option", `${p.name} (${p.department}, ${p.computer})`); x.value = p.name; return x; }));
+  for (const s of o.stories) {
+    const b = document.createElement("button");
+    b.dataset.story = s.key;
+    b.append(el("strong", s.title), el("span", s.about));
+    b.onclick = () => start(s.key);
+    $(s.attack ? "attacks" : "harmless").append(b);
+  }
+  const option = (value, text) => { const x = el("option", text); x.value = value; return x; };
+  field("computer").append(option("", "Their own"), ...people.map(p => option(p.computer, p.computer)));
+  field("department").append(option("", "Their own department"), ...o.departments.map(d => option(d, d)));
+  $("example").append(...Object.keys(EXAMPLES).map(name => option(name, name)));
+  const yesterday = new Date(o.today + "T00:00Z"); yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+  field("day").value = yesterday.toISOString().slice(0, 10); field("day").max = o.today;
+  $("person").onchange = () => { allow(); adjust(); }; allow(); fill("Empty");
+  refresh(); setInterval(refresh, 1000);
+})();
+</script>
+</body>
+</html>

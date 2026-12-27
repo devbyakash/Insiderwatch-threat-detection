@@ -1,0 +1,26 @@
+{
+ "detection_code": "85edbc51cf06e7d91e280268cd58d66744d0a3f659fe13475947b7ca168ebeff",
+ "half": "final",
+ "team_days": 11362,
+ "systems": {
+  "InsiderWatch": {
+   "caught": {
+    "wikileaks_at_night": 7,
+    "leaving_with_data": 14,
+    "angry_admin": 3
+   },
+   "in_time": {
+    "wikileaks_at_night": 14,
+    "leaving_with_data": 14,
+    "angry_admin": 4
+   },
+   "total": {
+    "wikileaks_at_night": 14,
+    "leaving_with_data": 19,
+    "angry_admin": 5
+   },
+   "high": 7,
+   "false_alarms": 1358
+  }
+ }
+}

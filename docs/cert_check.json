@@ -1,0 +1,157 @@
+{
+ "detection_code": "85edbc51cf06e7d91e280268cd58d66744d0a3f659fe13475947b7ca168ebeff",
+ "team_days": 22720,
+ "systems": {
+  "InsiderWatch": {
+   "caught": {
+    "angry_admin": 8,
+    "wikileaks_at_night": 14,
+    "leaving_with_data": 20
+   },
+   "in_time": {
+    "angry_admin": 9,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 22
+   },
+   "total": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 30
+   },
+   "high": 10,
+   "false_alarms": 2655
+  },
+  "VORTEX, normal setting": {
+   "caught": {
+    "angry_admin": 8,
+    "wikileaks_at_night": 27,
+    "leaving_with_data": 27
+   },
+   "in_time": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 28
+   },
+   "total": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 30
+   },
+   "high": 0,
+   "false_alarms": 23026
+  },
+  "VORTEX, top 3.0%": {
+   "caught": {
+    "wikileaks_at_night": 22,
+    "leaving_with_data": 21,
+    "angry_admin": 6
+   },
+   "in_time": {
+    "angry_admin": 7,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 24
+   },
+   "total": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 30
+   },
+   "high": 0,
+   "false_alarms": 16207
+  },
+  "VORTEX, top 2.0%": {
+   "caught": {
+    "wikileaks_at_night": 18,
+    "leaving_with_data": 19,
+    "angry_admin": 4
+   },
+   "in_time": {
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 22,
+    "angry_admin": 6
+   },
+   "total": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 30
+   },
+   "high": 0,
+   "false_alarms": 12319
+  },
+  "VORTEX, top 1.0%": {
+   "caught": {
+    "wikileaks_at_night": 14,
+    "leaving_with_data": 14,
+    "angry_admin": 2
+   },
+   "in_time": {
+    "wikileaks_at_night": 27,
+    "leaving_with_data": 18,
+    "angry_admin": 6
+   },
+   "total": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 30
+   },
+   "high": 0,
+   "false_alarms": 7884
+  },
+  "VORTEX, top 0.5%": {
+   "caught": {
+    "wikileaks_at_night": 9,
+    "leaving_with_data": 12,
+    "angry_admin": 2
+   },
+   "in_time": {
+    "wikileaks_at_night": 22,
+    "leaving_with_data": 14,
+    "angry_admin": 5
+   },
+   "total": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 30
+   },
+   "high": 0,
+   "false_alarms": 4857
+  },
+  "VORTEX, top 0.3%": {
+   "caught": {
+    "wikileaks_at_night": 3,
+    "leaving_with_data": 10
+   },
+   "in_time": {
+    "wikileaks_at_night": 17,
+    "leaving_with_data": 12,
+    "angry_admin": 4
+   },
+   "total": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 30
+   },
+   "high": 0,
+   "false_alarms": 3290
+  },
+  "Random flags, as many as VORTEX": {
+   "caught": {
+    "wikileaks_at_night": 7,
+    "leaving_with_data": 25,
+    "angry_admin": 1
+   },
+   "in_time": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 30
+   },
+   "total": {
+    "angry_admin": 10,
+    "wikileaks_at_night": 30,
+    "leaving_with_data": 30
+   },
+   "high": 0,
+   "false_alarms": 65201
+  }
+ }
+}
